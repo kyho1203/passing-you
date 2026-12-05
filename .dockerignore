@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.zip
+.git/
+region-coordinates-cache.json

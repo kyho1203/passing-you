@@ -1,0 +1,12 @@
+V12 데이터 관리
+
+목표: 연도별 5분야 각각 150개 이상(연도당 750개), 추천 음악 1,500곡 이상. 현재 수량은 catalog_report.json 참고.
+실제 자료만 등록하며 미확보 항목을 가짜로 채우지 않습니다.
+
+1. retro_import.csv: year, category(음악/드라마/영화/게임/유행 및 문화), title, description, source_url(https), source, image(assets 내부 JPG 확장자 제외), video_id(음악만 선택). 실제 출처로 확인한 항목만 입력. 이미지 권리를 확인하고 AI 참고 이미지는 실제 포스터로 표시하지 않습니다.
+2. music_import.csv: artist,title,video_id,slots,moods,weather. 태그가 여러 개면 CSV 따옴표 안에서 쉼표로 구분.
+시간대 morning/noon/afternoon/evening/late/dawn, 분위기 bright/encourage/calm/comfort, 날씨 clear/cloud/rain/snow.
+3. python update_catalog.py --retro retro_import.csv --music music_import.csv
+   중복을 제외하며 JS 파일과 등록 현황을 다시 생성합니다. 기존 사이트에서 새로고침하면 반영됩니다.
+4. 선택 사항: YouTube Data API 이용 권한과 키를 별도로 갖춘 경우에만 환경변수 YOUTUBE_API_KEY를 설정해 공식 재생목록의 후보를 수집할 수 있습니다. python update_catalog.py --playlist PLAYLIST_ID 로 playlist_review.csv를 생성합니다. 후보의 실제 가수/제목/채널/재생 가능 여부/분위기를 확인한 뒤 --music으로 가져옵니다. --verify는 API에서 공개 상태 및 제목 정보를 조회하되 실제 재생을 보장하지 않습니다. 키는 공개 사이트나 파일에 넣지 마세요.
+5. 새 연도는 CSV에 해당 연도의 자료를 추가하면 표시됩니다. 자동으로 새 날짜/주차를 계산하지만 콘텐츠의 연도별 추가 수집과 검수는 자동 완성되지 않았습니다.
